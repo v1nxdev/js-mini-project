@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Від простих до складних обчислень і рядків.</title>
+    <style>
+        body {
+            background: #02030f;
+            color: #d6f6ff;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            padding: 50px 10px;
+            margin: 0;
+        }
+
+        h1 {
+            color: #66e2ff;
+            text-shadow: 0 0 10px #00d8ff, 0 0 20px #9c3eed;
+            margin-bottom: 35px;
+            font-size: 2rem;
+        }
+
+        .box {
+            background: rgba(5, 10, 40, 0.86);
+            border: 2px solid #18f7ff;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.6), 0 0 25px rgba(238, 38, 255, 0.4);
+            margin: 15px auto;
+            max-width: 340px;
+            padding: 18px;
+        }
+
+        .box h3 {
+            color: #ffd4ff;
+            text-shadow: 0 0 6px #ff4eb5;
+            margin: 0 0 12px;
+        }
+
+        button {
+            cursor: pointer;
+            border: 1px solid #0ff;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00f6ff 0%, #ff27ee 100%);
+            color: #05031c;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 12px #00f5ff, 0 0 18px #ff45ec;
+        }
+
+        p {
+            min-height: 1.2rem;
+            margin: 10px 0 0;
+            color: #d8f4ff;
+            text-shadow: 0 0 4px rgba(140, 245, 255, 0.7);
+        }
+
+        .neon {
+            animation: neonLight 1.8s ease-in-out infinite;
+        }
+
+        @keyframes neonLight {
+            0%, 100% { text-shadow: 0 0 8px #00f1ff, 0 0 18px #ff2be6; }
+            50% { text-shadow: 0 0 14px #00f1ff, 0 0 28px #ff2be6; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Від простих до складних обчислень і рядків.</h1>
+
+<div class="box">
+    <h3>Random Number</h3>
+    <button onclick="showRandom()">Generate</button>
+    <p id="randomResult"></p>
+</div>
+
+<div class="box">
+    <h3>Greeting</h3>
+    <button onclick="showGreeting()">Say Hello</button>
+    <p id="greetResult"></p>
+</div>
+
+<div class="box">
+    <h3>Big Number Sum</h3>
+    <button onclick="showSum()">Calculate</button>
+    <p id="sumResult"></p>
+</div>
+
+<script>
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function greetByName(msg, name) {
+        return msg + ', ' + name;
+    }
+
+    function sumBigIntegers(numStr1, numStr2) {
+        return BigInt(numStr1) + BigInt(numStr2);
+    }
+
+    function showRandom() {
+        document.getElementById('randomResult').innerText =
+            getRandomInt(1, 100);
+    }
+
+    function showGreeting() {
+        document.getElementById('greetResult').innerText =
+            greetByName('Hello', 'World!');
+    }
+
+    function showSum() {
+        document.getElementById('sumResult').innerText =
+            sumBigIntegers('9007199254740991', '9007199254740991');
+    }
+</script>
+
+</body>
+</html>
